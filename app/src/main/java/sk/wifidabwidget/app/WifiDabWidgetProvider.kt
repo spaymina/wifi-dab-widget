@@ -48,7 +48,7 @@ class WifiDabWidgetProvider : AppWidgetProvider() {
 
                     when (action) {
                         ACTION_SET_WIFI -> {
-                            setWifiRoot(enable)
+                            setWifiState(context, enable)
                             updateWidget(context, manager, ids, forcedWifiState = enable)
                         }
                         ACTION_SET_DAB -> {
@@ -65,9 +65,21 @@ class WifiDabWidgetProvider : AppWidgetProvider() {
         }
     }
 
-    private fun setWifiRoot(enable: Boolean) {
+    private fun setWifiState(context: Context, enable: Boolean) {
         val cmd = if (enable) "svc wifi enable" else "svc wifi disable"
-        runRootCommands(cmd)
+        val rootSuccess = runRootCommands(cmd)
+        
+        // Ak rádio nemá root, skúsime klasickú cestu
+        if (!rootSuccess) {
+            try {
+                @Suppress("DEPRECATION")
+                val wifiManager = context.applicationContext.getSystemService(Context.WIFI_SERVICE) as WifiManager
+                @Suppress("DEPRECATION")
+                wifiManager.isWifiEnabled = enable
+            } catch (e: Exception) {
+                e.printStackTrace()
+            }
+        }
     }
 
     private fun setDabState(context: Context, enable: Boolean) {
@@ -80,20 +92,35 @@ class WifiDabWidgetProvider : AppWidgetProvider() {
                 runRootCommands("monkey -p $DAB_PACKAGE_NAME -c android.intent.category.LAUNCHER 1")
             }
         } else {
-            runRootCommands("am force-stop $DAB_PACKAGE_NAME")
+            // 1. Oficiálny príkaz pre DAB-Z na ukončenie (funguje aj bez rootu)
+            val exitIntent = Intent("com.zoulou.dab.ACTION_EXIT").apply {
+                setPackage(DAB_PACKAGE_NAME)
+            }
+            context.sendBroadcast(exitIntent)
+
+            // 2. Poistka cez root (pre oba známe názvy balíka DAB-Z)
+            runRootCommands(
+                "am force-stop com.zoulou.dab",
+                "am force-stop com.zoulou.dabz"
+            )
         }
     }
 
-    private fun runRootCommands(vararg commands: String) {
-        val process = Runtime.getRuntime().exec("su")
-        DataOutputStream(process.outputStream).use { os ->
-            for (cmd in commands) {
-                os.writeBytes("$cmd\n")
+    private fun runRootCommands(vararg commands: String): Boolean {
+        return try {
+            val process = Runtime.getRuntime().exec("su")
+            DataOutputStream(process.outputStream).use { os ->
+                for (cmd in commands) {
+                    os.writeBytes("$cmd\n")
+                }
+                os.writeBytes("exit\n")
+                os.flush()
             }
-            os.writeBytes("exit\n")
-            os.flush()
+            process.waitFor() == 0
+        } catch (e: Exception) {
+            e.printStackTrace()
+            false
         }
-        process.waitFor()
     }
 
     private fun isWifiEnabled(context: Context): Boolean {
@@ -123,20 +150,24 @@ class WifiDabWidgetProvider : AppWidgetProvider() {
         forcedWifiState: Boolean? = null,
         forcedDabState: Boolean? = null
     ) {
+        if (ids.isEmpty()) return
+
         val wifiOn = forcedWifiState ?: isWifiEnabled(context)
         val dabOn = forcedDabState ?: isDabRunning()
 
         val views = RemoteViews(context.packageName, R.layout.widget_wifi_dab)
 
-        val onColor = Color.parseColor("#38BDF8")   // Modrá pre aktívne ON
-        val offColor = Color.parseColor("#F87171")  // Červená pre aktívne OFF
-        val normalColor = Color.WHITE
+        // Jemné tlmené farby pre aktívne ikony (žiadne oslepovanie v noci)
+        val activeOnColor = Color.parseColor("#B338BDF8")   // Jemná modrá (70% priehľadnosť)
+        val activeOffColor = Color.parseColor("#B3F87171")  // Jemná červená (70% priehľadnosť)
+        val inactiveColor = Color.TRANSPARENT               // Nechá pôvodnú tlmenú bielu z XML
 
-        views.setTextColor(R.id.btn_wifi_on, if (wifiOn) onColor else normalColor)
-        views.setTextColor(R.id.btn_wifi_off, if (!wifiOn) offColor else normalColor)
+        // Farbenie ikon (ImageView) namiesto textu
+        views.setInt(R.id.btn_wifi_on, "setColorFilter", if (wifiOn) activeOnColor else inactiveColor)
+        views.setInt(R.id.btn_wifi_off, "setColorFilter", if (!wifiOn) activeOffColor else inactiveColor)
 
-        views.setTextColor(R.id.btn_dab_on, if (dabOn) onColor else normalColor)
-        views.setTextColor(R.id.btn_dab_off, if (!dabOn) offColor else normalColor)
+        views.setInt(R.id.btn_dab_on, "setColorFilter", if (dabOn) activeOnColor else inactiveColor)
+        views.setInt(R.id.btn_dab_off, "setColorFilter", if (!dabOn) activeOffColor else inactiveColor)
 
         views.setOnClickPendingIntent(R.id.btn_wifi_on, createStateIntent(context, 1, ACTION_SET_WIFI, true))
         views.setOnClickPendingIntent(R.id.btn_wifi_off, createStateIntent(context, 2, ACTION_SET_WIFI, false))
