@@ -68,8 +68,7 @@ class WifiDabWidgetProvider : AppWidgetProvider() {
     private fun setWifiState(context: Context, enable: Boolean) {
         val cmd = if (enable) "svc wifi enable" else "svc wifi disable"
         val rootSuccess = runRootCommands(cmd)
-        
-        // Ak rádio nemá root, skúsime klasickú cestu
+
         if (!rootSuccess) {
             try {
                 @Suppress("DEPRECATION")
@@ -92,13 +91,11 @@ class WifiDabWidgetProvider : AppWidgetProvider() {
                 runRootCommands("monkey -p $DAB_PACKAGE_NAME -c android.intent.category.LAUNCHER 1")
             }
         } else {
-            // 1. Oficiálny príkaz pre DAB-Z na ukončenie (funguje aj bez rootu)
             val exitIntent = Intent("com.zoulou.dab.ACTION_EXIT").apply {
                 setPackage(DAB_PACKAGE_NAME)
             }
             context.sendBroadcast(exitIntent)
 
-            // 2. Poistka cez root (pre oba známe názvy balíka DAB-Z)
             runRootCommands(
                 "am force-stop com.zoulou.dab",
                 "am force-stop com.zoulou.dabz"
@@ -157,12 +154,10 @@ class WifiDabWidgetProvider : AppWidgetProvider() {
 
         val views = RemoteViews(context.packageName, R.layout.widget_wifi_dab)
 
-        // Jemné tlmené farby pre aktívne ikony (žiadne oslepovanie v noci)
-        val activeOnColor = Color.parseColor("#B338BDF8")   // Jemná modrá (70% priehľadnosť)
-        val activeOffColor = Color.parseColor("#B3F87171")  // Jemná červená (70% priehľadnosť)
-        val inactiveColor = Color.TRANSPARENT               // Nechá pôvodnú tlmenú bielu z XML
+        val activeOnColor = Color.parseColor("#B338BDF8")
+        val activeOffColor = Color.parseColor("#B3F87171")
+        val inactiveColor = Color.TRANSPARENT
 
-        // Farbenie ikon (ImageView) namiesto textu
         views.setInt(R.id.btn_wifi_on, "setColorFilter", if (wifiOn) activeOnColor else inactiveColor)
         views.setInt(R.id.btn_wifi_off, "setColorFilter", if (!wifiOn) activeOffColor else inactiveColor)
 
