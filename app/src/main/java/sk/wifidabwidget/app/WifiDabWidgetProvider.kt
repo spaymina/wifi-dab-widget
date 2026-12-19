@@ -154,9 +154,9 @@ class WifiDabWidgetProvider : AppWidgetProvider() {
 
         val views = RemoteViews(context.packageName, R.layout.widget_wifi_dab)
 
-        val activeOnColor = Color.parseColor("#B338BDF8")
-        val activeOffColor = Color.parseColor("#B3F87171")
-        val inactiveColor = Color.TRANSPARENT
+        val activeOnColor = Color.parseColor("#B338BDF8")   // Jemná modrá (70 %)
+        val activeOffColor = Color.parseColor("#B3F87171")  // Jemná červená (70 %)
+        val inactiveColor = Color.parseColor("#66FFFFFF")   // Jemná tlmená biela (40 %) - NEZNEVIDITEĽNÍ IKONU!
 
         views.setInt(R.id.btn_wifi_on, "setColorFilter", if (wifiOn) activeOnColor else inactiveColor)
         views.setInt(R.id.btn_wifi_off, "setColorFilter", if (!wifiOn) activeOffColor else inactiveColor)
