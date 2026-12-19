@@ -2,80 +2,73 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@android:color/transparent"
     android:orientation="horizontal"
-    android:weightSum="2"
-    android:padding="6dp"
-    android:background="#CC0F172A">
+    android:padding="8dp"
+    android:weightSum="2">
 
     <!-- 1. STĹPEC: WiFi ON / OFF -->
     <LinearLayout
         android:layout_width="0dp"
         android:layout_height="match_parent"
-        android:layout_weight="1"
-        android:orientation="vertical"
-        android:weightSum="2"
-        android:layout_marginEnd="6dp">
-
-        <TextView
-            android:id="@+id/btn_wifi_on"
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1"
-            android:layout_marginBottom="4dp"
-            android:gravity="center"
-            android:text="WiFi ON"
-            android:textColor="#FFFFFF"
-            android:textSize="15sp"
-            android:textStyle="bold"
-            android:background="@drawable/bg_widget_btn" />
-
-        <TextView
-            android:id="@+id/btn_wifi_off"
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1"
-            android:layout_marginTop="4dp"
-            android:gravity="center"
-            android:text="WiFi OFF"
-            android:textColor="#FFFFFF"
-            android:textSize="15sp"
-            android:textStyle="bold"
-            android:background="@drawable/bg_widget_btn" />
-    </LinearLayout>
-
-    <!-- 2. STĹPEC: DAB-Z ON / OFF -->
-    <LinearLayout
-        android:layout_width="0dp"
-        android:layout_height="match_parent"
+        android:layout_marginEnd="6dp"
         android:layout_weight="1"
         android:orientation="vertical"
         android:weightSum="2">
 
-        <TextView
+        <ImageView
+            android:id="@+id/btn_wifi_on"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginBottom="6dp"
+            android:layout_weight="1"
+            android:contentDescription="WiFi ON"
+            android:padding="16dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_wifi_on" />
+
+        <ImageView
+            android:id="@+id/btn_wifi_off"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginTop="6dp"
+            android:layout_weight="1"
+            android:contentDescription="WiFi OFF"
+            android:padding="16dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_wifi_off" />
+    </LinearLayout>
+
+    <!-- 2. STĹPEC: DAB ON / OFF -->
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_marginStart="6dp"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:weightSum="2">
+
+        <ImageView
             android:id="@+id/btn_dab_on"
             android:layout_width="match_parent"
             android:layout_height="0dp"
+            android:layout_marginBottom="6dp"
             android:layout_weight="1"
-            android:layout_marginBottom="4dp"
-            android:gravity="center"
-            android:text="DAB ON"
-            android:textColor="#FFFFFF"
-            android:textSize="15sp"
-            android:textStyle="bold"
-            android:background="@drawable/bg_widget_btn" />
+            android:contentDescription="DAB ON"
+            android:padding="16dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_dab_on" />
 
-        <TextView
+        <ImageView
             android:id="@+id/btn_dab_off"
             android:layout_width="match_parent"
             android:layout_height="0dp"
+            android:layout_marginTop="6dp"
             android:layout_weight="1"
-            android:layout_marginTop="4dp"
-            android:gravity="center"
-            android:text="DAB OFF"
-            android:textColor="#FFFFFF"
-            android:textSize="15sp"
-            android:textStyle="bold"
-            android:background="@drawable/bg_widget_btn" />
+            android:contentDescription="DAB OFF"
+            android:padding="16dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_dab_off" />
     </LinearLayout>
 
 </LinearLayout>
