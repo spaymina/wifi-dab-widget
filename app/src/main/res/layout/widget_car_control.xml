@@ -1,77 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:orientation="horizontal"
-    android:weightSum="2"
-    android:padding="6dp"
-    android:background="#CC0F172A">
-
-    <!-- 1. STĹPEC: WiFi ON / OFF -->
-    <LinearLayout
-        android:layout_width="0dp"
-        android:layout_height="match_parent"
-        android:layout_weight="1"
-        android:orientation="vertical"
-        android:weightSum="2"
-        android:layout_marginEnd="6dp">
-
-        <TextView
-            android:id="@+id/btn_wifi_on"
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1"
-            android:gravity="center"
-            android:text="WiFi ON"
-            android:textColor="#FFFFFF"
-            android:textSize="15sp"
-            android:textStyle="bold"
-            android:background="?android:attr/selectableItemBackground" />
-
-        <TextView
-            android:id="@+id/btn_wifi_off"
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1"
-            android:gravity="center"
-            android:text="WiFi OFF"
-            android:textColor="#FFFFFF"
-            android:textSize="15sp"
-            android:textStyle="bold"
-            android:background="?android:attr/selectableItemBackground" />
-    </LinearLayout>
-
-    <!-- 2. STĹPEC: DAB-Z ON / OFF -->
-    <LinearLayout
-        android:layout_width="0dp"
-        android:layout_height="match_parent"
-        android:layout_weight="1"
-        android:orientation="vertical"
-        android:weightSum="2">
-
-        <TextView
-            android:id="@+id/btn_dab_on"
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1"
-            android:gravity="center"
-            android:text="DAB ON"
-            android:textColor="#FFFFFF"
-            android:textSize="15sp"
-            android:textStyle="bold"
-            android:background="?android:attr/selectableItemBackground" />
-
-        <TextView
-            android:id="@+id/btn_dab_off"
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1"
-            android:gravity="center"
-            android:text="DAB OFF"
-            android:textColor="#FFFFFF"
-            android:textSize="15sp"
-            android:textStyle="bold"
-            android:background="?android:attr/selectableItemBackground" />
-    </LinearLayout>
-
-</LinearLayout>
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="#33FFFFFF">
+    <item>
+        <shape android:shape="rectangle">
+            <!-- Jemne svetlejší odtieň oproti pozadiu widgetu -->
+            <solid android:color="#1AFFFFFF" />
+            <!-- Zaoblené rohy -->
+            <corners android:radius="14dp" />
+            <!-- Tenký, takmer neviditeľný okraj pre čistý vzhľad -->
+            <stroke
+                android:width="1dp"
+                android:color="#26FFFFFF" />
+        </shape>
+    </item>
+</ripple>
