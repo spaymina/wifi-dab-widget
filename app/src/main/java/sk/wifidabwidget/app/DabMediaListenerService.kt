@@ -94,6 +94,7 @@ class DabMediaListenerService : NotificationListenerService() {
         val rawBitmap = metadata.getBitmap(MediaMetadata.METADATA_KEY_ALBUM_ART)
             ?: metadata.getBitmap(MediaMetadata.METADATA_KEY_ART)
 
+        DabNowPlayingWidgetProvider.isDabPlaying = true
         DabNowPlayingWidgetProvider.currentStation = station
         DabNowPlayingWidgetProvider.currentTitle = if (title == station) "" else title
         DabNowPlayingWidgetProvider.currentLogo = rawBitmap?.let { scaleBitmapSafely(it, 320) }
