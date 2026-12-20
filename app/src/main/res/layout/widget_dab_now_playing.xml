@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ViewFlipper xmlns:android="http://schemas.android.com/apk/res/android"
+<ViewFlipper xmlns:android="http://android.com"
     android:id="@+id/widget_flipper"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -7,19 +7,33 @@
     android:background="#3314181F"
     android:flipInterval="5000"
     android:inAnimation="@android:anim/fade_in"
-    android:outAnimation="@android:anim/fade_out"
-    android:padding="8dp">
+    android:outAnimation="@android:anim/fade_out">
 
-    <!-- 1. STRANA: Čisté veľké logo stanice -->
-    <ImageView
-        android:id="@+id/iv_station_logo"
+    <!-- 1. STRANA: Buď veľké logo stanice bez okrajov, alebo menšia stavová ikona rádia -->
+    <FrameLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:adjustViewBounds="true"
-        android:contentDescription="DAB Station Logo"
-        android:padding="4dp"
-        android:scaleType="fitCenter"
-        android:src="@drawable/ic_dab_on" />
+        android:layout_height="match_parent">
+
+        <!-- Reálne logo stanice (vyplní celú kocku od kraja ku kraju bez deformácie) -->
+        <ImageView
+            android:id="@+id/iv_station_logo"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="DAB Station Logo"
+            android:scaleType="centerCrop"
+            android:visibility="gone" />
+
+        <!-- Stavová ikona rádia (zelená/červená - menšia a ďalej od krajov) -->
+        <ImageView
+            android:id="@+id/iv_status_icon"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="DAB Status Icon"
+            android:padding="32dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_dab_on"
+            android:visibility="visible" />
+    </FrameLayout>
 
     <!-- 2. STRANA: Názov stanice a aktuálna skladba / relácia -->
     <LinearLayout
@@ -28,7 +42,7 @@
         android:layout_height="match_parent"
         android:gravity="center"
         android:orientation="vertical"
-        android:padding="4dp">
+        android:padding="10dp">
 
         <TextView
             android:id="@+id/tv_station_name"
