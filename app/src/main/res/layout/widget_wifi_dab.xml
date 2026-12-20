@@ -2,73 +2,73 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/widget_bg"
-    android:orientation="vertical"
+    android:background="#3314181F"
+    android:orientation="horizontal"
     android:padding="6dp"
     android:weightSum="2">
 
-    <!-- Horný rad: 5 % a 25 % -->
+    <!-- 1. STĹPEC: WiFi ON / OFF -->
     <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_marginBottom="4dp"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_marginEnd="4dp"
         android:layout_weight="1"
-        android:orientation="horizontal"
+        android:orientation="vertical"
         android:weightSum="2">
 
         <ImageView
-            android:id="@+id/btn_5"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_marginEnd="4dp"
+            android:id="@+id/btn_wifi_on"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginBottom="4dp"
             android:layout_weight="1"
-            android:contentDescription="Jas 5%"
+            android:contentDescription="WiFi ON"
             android:padding="8dp"
             android:scaleType="fitCenter"
-            android:src="@drawable/ic_bright_5" />
+            android:src="@drawable/ic_wifi_on" />
 
         <ImageView
-            android:id="@+id/btn_25"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_marginStart="4dp"
+            android:id="@+id/btn_wifi_off"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginTop="4dp"
             android:layout_weight="1"
-            android:contentDescription="Jas 25%"
+            android:contentDescription="WiFi OFF"
             android:padding="8dp"
             android:scaleType="fitCenter"
-            android:src="@drawable/ic_bright_25" />
+            android:src="@drawable/ic_wifi_off" />
     </LinearLayout>
 
-    <!-- Spodný rad: 75 % a 100 % -->
+    <!-- 2. STĹPEC: DAB ON / OFF -->
     <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_marginTop="4dp"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_marginStart="4dp"
         android:layout_weight="1"
-        android:orientation="horizontal"
+        android:orientation="vertical"
         android:weightSum="2">
 
         <ImageView
-            android:id="@+id/btn_75"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_marginEnd="4dp"
+            android:id="@+id/btn_dab_on"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginBottom="4dp"
             android:layout_weight="1"
-            android:contentDescription="Jas 75%"
+            android:contentDescription="DAB ON"
             android:padding="8dp"
             android:scaleType="fitCenter"
-            android:src="@drawable/ic_bright_75" />
+            android:src="@drawable/ic_dab_on" />
 
         <ImageView
-            android:id="@+id/btn_100"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_marginStart="4dp"
+            android:id="@+id/btn_dab_off"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginTop="4dp"
             android:layout_weight="1"
-            android:contentDescription="Jas 100%"
+            android:contentDescription="DAB OFF"
             android:padding="8dp"
             android:scaleType="fitCenter"
-            android:src="@drawable/ic_bright_100" />
+            android:src="@drawable/ic_dab_off" />
     </LinearLayout>
 
 </LinearLayout>
