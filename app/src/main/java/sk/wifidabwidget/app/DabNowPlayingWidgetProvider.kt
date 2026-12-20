@@ -7,6 +7,7 @@ import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.graphics.Bitmap
+import android.graphics.Color
 import android.provider.Settings
 import android.view.View
 import android.widget.RemoteViews
@@ -26,8 +27,9 @@ class DabNowPlayingWidgetProvider : AppWidgetProvider() {
     companion object {
         private const val DABZ_PACKAGE = "com.zoulou.dab"
 
-        var currentStation: String = "DAB-Z"
-        var currentTitle: String = "Offline / Pozastavené"
+        var isDabPlaying: Boolean = false
+        var currentStation: String = ""
+        var currentTitle: String = ""
         var currentLogo: Bitmap? = null
 
         fun updateAllWidgets(context: Context) {
@@ -48,10 +50,20 @@ class DabNowPlayingWidgetProvider : AppWidgetProvider() {
             val hasPermission = isNotificationServiceEnabled(context)
 
             if (!hasPermission) {
+                views.setViewVisibility(R.id.tv_station_name, View.VISIBLE)
+                views.setViewVisibility(R.id.tv_song_title, View.VISIBLE)
                 views.setTextViewText(R.id.tv_station_name, "Povoliť prístup")
                 views.setTextViewText(R.id.tv_song_title, "Klikni pre nastavenie")
             } else {
-                views.setTextViewText(R.id.tv_station_name, currentStation)
+                // Názov stanice
+                if (currentStation.isBlank()) {
+                    views.setViewVisibility(R.id.tv_station_name, View.GONE)
+                } else {
+                    views.setViewVisibility(R.id.tv_station_name, View.VISIBLE)
+                    views.setTextViewText(R.id.tv_station_name, currentStation)
+                }
+
+                // Názov skladby / relácie
                 if (currentTitle.isBlank()) {
                     views.setViewVisibility(R.id.tv_song_title, View.GONE)
                 } else {
@@ -61,15 +73,20 @@ class DabNowPlayingWidgetProvider : AppWidgetProvider() {
             }
 
             if (currentLogo != null) {
+                // Reálne logo stanice -> odstránime farebný filter, aby malo originálne farby
                 views.setImageViewBitmap(R.id.iv_station_logo, currentLogo)
+                views.setInt(R.id.iv_station_logo, "setColorFilter", Color.TRANSPARENT)
             } else {
-                views.setImageViewResource(
-                    R.id.iv_station_logo,
-                    android.R.drawable.ic_media_play
-                )
+                // Základná DAB ikona -> zafarbíme na tmavozeleno (hrá) alebo tmavočerveno (vypnuté)
+                views.setImageViewResource(R.id.iv_station_logo, R.drawable.ic_dab_on)
+                val tintColor = if (isDabPlaying) {
+                    Color.parseColor("#166534") // Tmavozelená (zapnuté, čaká na logo)
+                } else {
+                    Color.parseColor("#991B1B") // Tmavočervená (vypnuté)
+                }
+                views.setInt(R.id.iv_station_logo, "setColorFilter", tintColor)
             }
 
-            // Tap action: open permission settings if needed, otherwise bring DAB-Z to front
             val clickIntent = if (!hasPermission) {
                 Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS)
             } else {
