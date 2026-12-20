@@ -100,6 +100,12 @@ class WifiDabWidgetProvider : AppWidgetProvider() {
                 "am force-stop com.zoulou.dab",
                 "am force-stop com.zoulou.dabz"
             )
+
+            // Reset nového Now Playing widgetu po vypnutí rádia
+            DabNowPlayingWidgetProvider.currentStation = "DAB-Z"
+            DabNowPlayingWidgetProvider.currentTitle = "Vypnuté"
+            DabNowPlayingWidgetProvider.currentLogo = null
+            DabNowPlayingWidgetProvider.updateAllWidgets(context)
         }
     }
 
