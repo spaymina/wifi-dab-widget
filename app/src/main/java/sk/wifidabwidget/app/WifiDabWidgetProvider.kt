@@ -83,6 +83,10 @@ class WifiDabWidgetProvider : AppWidgetProvider() {
 
     private fun setDabState(context: Context, enable: Boolean) {
         if (enable) {
+            // Veľká ikona hneď zozelenie ešte pred načítaním stanice
+            DabNowPlayingWidgetProvider.isDabPlaying = true
+            DabNowPlayingWidgetProvider.updateAllWidgets(context)
+
             val launchIntent = context.packageManager.getLaunchIntentForPackage(DAB_PACKAGE_NAME)
             if (launchIntent != null) {
                 launchIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
@@ -101,14 +105,15 @@ class WifiDabWidgetProvider : AppWidgetProvider() {
                 "am force-stop com.zoulou.dabz"
             )
 
-            // Reset nového Now Playing widgetu po vypnutí rádia
-            DabNowPlayingWidgetProvider.currentStation = "DAB-Z"
-            DabNowPlayingWidgetProvider.currentTitle = "Vypnuté"
+            // Reset do čistej tmavočervenej ikony bez textov
+            DabNowPlayingWidgetProvider.isDabPlaying = false
+            DabNowPlayingWidgetProvider.currentStation = ""
+            DabNowPlayingWidgetProvider.currentTitle = ""
             DabNowPlayingWidgetProvider.currentLogo = null
             DabNowPlayingWidgetProvider.updateAllWidgets(context)
         }
     }
-
+    
     private fun runRootCommands(vararg commands: String): Boolean {
         return try {
             val process = Runtime.getRuntime().exec("su")
