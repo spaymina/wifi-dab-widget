@@ -3,10 +3,10 @@
     android:id="@+id/widget_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#CC141414"
+    android:background="#3314181F"
     android:gravity="center"
     android:orientation="vertical"
-    android:padding="10dp">
+    android:padding="6dp">
 
     <ImageView
         android:id="@+id/iv_station_logo"
@@ -15,17 +15,22 @@
         android:layout_weight="1"
         android:adjustViewBounds="true"
         android:contentDescription="DAB Station Logo"
+        android:padding="4dp"
         android:scaleType="fitCenter"
-        android:src="@android:drawable/ic_btn_speak_now" />
+        android:src="@drawable/ic_dab_on" />
 
     <TextView
         android:id="@+id/tv_station_name"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="6dp"
+        android:layout_marginTop="4dp"
         android:ellipsize="end"
         android:gravity="center"
         android:maxLines="1"
+        android:shadowColor="#CC000000"
+        android:shadowDx="1"
+        android:shadowDy="1"
+        android:shadowRadius="3"
         android:text="DAB-Z"
         android:textColor="#FFFFFF"
         android:textSize="16sp"
@@ -39,8 +44,12 @@
         android:ellipsize="end"
         android:gravity="center"
         android:maxLines="1"
+        android:shadowColor="#CC000000"
+        android:shadowDx="1"
+        android:shadowDy="1"
+        android:shadowRadius="3"
         android:text="Čakám na stanicu..."
-        android:textColor="#B0B0B0"
+        android:textColor="#D0D0D0"
         android:textSize="12sp" />
 
 </LinearLayout>
