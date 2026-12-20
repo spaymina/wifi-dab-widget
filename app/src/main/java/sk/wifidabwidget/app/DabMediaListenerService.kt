@@ -26,11 +26,16 @@ class DabMediaListenerService : NotificationListenerService() {
 
         override fun onPlaybackStateChanged(state: PlaybackState?) {
             if (state?.state == PlaybackState.STATE_STOPPED || state?.state == PlaybackState.STATE_NONE) {
-                DabNowPlayingWidgetProvider.currentTitle = "Zastavené"
+                DabNowPlayingWidgetProvider.isDabPlaying = false
+                DabNowPlayingWidgetProvider.currentStation = ""
+                DabNowPlayingWidgetProvider.currentTitle = ""
+                DabNowPlayingWidgetProvider.currentLogo = null
+                DabNowPlayingWidgetProvider.updateAllWidgets(applicationContext)
+            } else if (state?.state == PlaybackState.STATE_PLAYING) {
+                DabNowPlayingWidgetProvider.isDabPlaying = true
                 DabNowPlayingWidgetProvider.updateAllWidgets(applicationContext)
             }
         }
-    }
 
     override fun onListenerConnected() {
         super.onListenerConnected()
