@@ -36,6 +36,7 @@ class DabMediaListenerService : NotificationListenerService() {
                 DabNowPlayingWidgetProvider.updateAllWidgets(applicationContext)
             }
         }
+    }
 
     override fun onListenerConnected() {
         super.onListenerConnected()
@@ -55,7 +56,8 @@ class DabMediaListenerService : NotificationListenerService() {
         activeController?.unregisterCallback(mediaCallback)
         try {
             sessionManager.removeOnActiveSessionsChangedListener(sessionListener)
-        } catch (_: Exception) {}
+        } catch (_: Exception) {
+        }
     }
 
     override fun onNotificationPosted(sbn: StatusBarNotification?) {
@@ -63,7 +65,8 @@ class DabMediaListenerService : NotificationListenerService() {
             val componentName = ComponentName(this, DabMediaListenerService::class.java)
             try {
                 attachToDabZ(sessionManager.getActiveSessions(componentName))
-            } catch (_: SecurityException) {}
+            } catch (_: SecurityException) {
+            }
         }
     }
 
@@ -82,15 +85,12 @@ class DabMediaListenerService : NotificationListenerService() {
     private fun extractMetadata(metadata: MediaMetadata?) {
         if (metadata == null) return
 
-        // DAB-Z puts station name in ALBUM or ARTIST depending on settings
         val station = metadata.getString(MediaMetadata.METADATA_KEY_ALBUM)
             ?: metadata.getString(MediaMetadata.METADATA_KEY_ARTIST)
             ?: "DAB-Z"
 
-        // DLS / Song title is in TITLE
         val title = metadata.getString(MediaMetadata.METADATA_KEY_TITLE) ?: ""
 
-        // Station logo / slideshow bitmap
         val rawBitmap = metadata.getBitmap(MediaMetadata.METADATA_KEY_ALBUM_ART)
             ?: metadata.getBitmap(MediaMetadata.METADATA_KEY_ART)
 
@@ -102,7 +102,6 @@ class DabMediaListenerService : NotificationListenerService() {
         DabNowPlayingWidgetProvider.updateAllWidgets(applicationContext)
     }
 
-    // Prevents TransactionTooLargeException in Android RemoteViews
     private fun scaleBitmapSafely(bitmap: Bitmap, maxSize: Int): Bitmap {
         val width = bitmap.width
         val height = bitmap.height
