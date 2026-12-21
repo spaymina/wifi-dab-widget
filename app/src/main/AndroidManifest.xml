@@ -6,7 +6,7 @@
 
     <application
         android:allowBackup="true"
-        android:label="WiFi DAB Widget"
+        android:label="DAB WiFi Switch + Show"
         android:theme="@style/Theme.AppCompat.NoActionBar">
 
         <!-- Pôvodný WiFi + DAB-Z ovládací widget -->
