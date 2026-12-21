@@ -12,13 +12,13 @@
         android:layout_height="match_parent"
         android:visibility="visible">
 
-        <!-- Stavová ikona rádia (zelená/červená - menšia a ďalej od krajov) -->
+        <!-- Menšia stavová ikona rádia (zelená/červená) pre rozmer 1x1 -->
         <ImageView
             android:id="@+id/iv_status_icon"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:contentDescription="DAB Status Icon"
-            android:padding="32dp"
+            android:padding="14dp"
             android:scaleType="fitCenter"
             android:src="@drawable/ic_dab_on" />
 
@@ -29,26 +29,26 @@
             android:layout_height="match_parent"
             android:gravity="center"
             android:orientation="vertical"
-            android:padding="10dp"
+            android:padding="4dp"
             android:visibility="gone">
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:gravity="center"
-                android:text="Povoliť prístup"
+                android:text="Povoliť"
                 android:textColor="#FFFFFF"
-                android:textSize="18sp"
+                android:textSize="13sp"
                 android:textStyle="bold" />
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
+                android:layout_marginTop="2dp"
                 android:gravity="center"
-                android:text="Klikni pre nastavenie"
+                android:text="prístup"
                 android:textColor="#D0D0D0"
-                android:textSize="14sp" />
+                android:textSize="11sp" />
         </LinearLayout>
     </FrameLayout>
 
@@ -63,7 +63,7 @@
         android:outAnimation="@android:anim/fade_out"
         android:visibility="gone">
 
-        <!-- 1. STRANA: Veľké logo stanice bez okrajov (alebo zelená ikona, ak logo chýba) -->
+        <!-- 1. STRANA: Logo stanice na 100 % celej plochy štvorca bez okrajov -->
         <FrameLayout
             android:layout_width="match_parent"
             android:layout_height="match_parent">
@@ -80,7 +80,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:contentDescription="DAB Playing Icon"
-                android:padding="32dp"
+                android:padding="14dp"
                 android:scaleType="fitCenter"
                 android:src="@drawable/ic_dab_on"
                 android:visibility="gone" />
@@ -93,7 +93,7 @@
             android:layout_height="match_parent"
             android:gravity="center"
             android:orientation="vertical"
-            android:padding="10dp">
+            android:padding="4dp">
 
             <TextView
                 android:id="@+id/tv_station_name"
@@ -108,24 +108,24 @@
                 android:shadowRadius="3"
                 android:text="DAB-Z"
                 android:textColor="#FFFFFF"
-                android:textSize="18sp"
+                android:textSize="13sp"
                 android:textStyle="bold" />
 
             <TextView
                 android:id="@+id/tv_song_title"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
+                android:layout_marginTop="3dp"
                 android:ellipsize="end"
                 android:gravity="center"
-                android:maxLines="3"
+                android:maxLines="2"
                 android:shadowColor="#CC000000"
                 android:shadowDx="1"
                 android:shadowDy="1"
                 android:shadowRadius="3"
                 android:text=""
                 android:textColor="#D0D0D0"
-                android:textSize="14sp" />
+                android:textSize="11sp" />
 
         </LinearLayout>
 
