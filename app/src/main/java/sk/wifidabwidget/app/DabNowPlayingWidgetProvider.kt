@@ -50,21 +50,43 @@ class DabNowPlayingWidgetProvider : AppWidgetProvider() {
             val hasPermission = isNotificationServiceEnabled(context)
 
             if (!hasPermission) {
-                // Chýba povolenie -> zobrazíme rovno 2. stranu s textom a zastavíme pretáčanie
-                views.setDisplayedChild(R.id.widget_flipper, 1)
-                views.setBoolean(R.id.widget_flipper, "setAutoStart", false)
-                views.setViewVisibility(R.id.tv_station_name, View.VISIBLE)
-                views.setViewVisibility(R.id.tv_song_title, View.VISIBLE)
-                views.setTextViewText(R.id.tv_station_name, "Povoliť prístup")
-                views.setTextViewText(R.id.tv_song_title, "Klikni pre nastavenie")
-            } else if (!isDabPlaying || (currentStation.isBlank() && currentTitle.isBlank())) {
-                // Rádio je vypnuté alebo ešte neprišli texty -> ukážeme len 1. stranu (veľkú ikonu) bez pretáčania
-                views.setDisplayedChild(R.id.widget_flipper, 0)
-                views.setBoolean(R.id.widget_flipper, "setAutoStart", false)
-            } else {
-                // Hrá stanica a máme texty -> zapneme automatické pretáčanie medzi logom a textom
-                views.setBoolean(R.id.widget_flipper, "setAutoStart", true)
+                // 1. Chýba povolenie -> statický režim s textom
+                views.setViewVisibility(R.id.static_container, View.VISIBLE)
+                views.setViewVisibility(R.id.widget_flipper, View.GONE)
+                views.setViewVisibility(R.id.iv_status_icon, View.GONE)
+                views.setViewVisibility(R.id.layout_permission_warning, View.VISIBLE)
 
+            } else if (!isDabPlaying || (currentStation.isBlank() && currentTitle.isBlank())) {
+                // 2. Rádio je vypnuté alebo ešte neprišli texty -> statický režim s veľkou ikonou (červená/zelená)
+                views.setViewVisibility(R.id.static_container, View.VISIBLE)
+                views.setViewVisibility(R.id.widget_flipper, View.GONE)
+                views.setViewVisibility(R.id.iv_status_icon, View.VISIBLE)
+                views.setViewVisibility(R.id.layout_permission_warning, View.GONE)
+
+                val tintColor = if (isDabPlaying) {
+                    Color.parseColor("#166534") // Tmavozelená (zapnuté, načítava sa)
+                } else {
+                    Color.parseColor("#991B1B") // Tmavočervená (vypnuté)
+                }
+                views.setInt(R.id.iv_status_icon, "setColorFilter", tintColor)
+
+            } else {
+                // 3. Hrá stanica a máme texty -> zapneme otáčací ViewFlipper
+                views.setViewVisibility(R.id.static_container, View.GONE)
+                views.setViewVisibility(R.id.widget_flipper, View.VISIBLE)
+
+                // Nastavenie 1. strany (logo stanice alebo zelená ikona)
+                if (currentLogo != null) {
+                    views.setViewVisibility(R.id.iv_station_logo, View.VISIBLE)
+                    views.setViewVisibility(R.id.iv_flipper_fallback_icon, View.GONE)
+                    views.setImageViewBitmap(R.id.iv_station_logo, currentLogo)
+                } else {
+                    views.setViewVisibility(R.id.iv_station_logo, View.GONE)
+                    views.setViewVisibility(R.id.iv_flipper_fallback_icon, View.VISIBLE)
+                    views.setInt(R.id.iv_flipper_fallback_icon, "setColorFilter", Color.parseColor("#166534"))
+                }
+
+                // Nastavenie 2. strany (názov stanice a relácie/skladby)
                 if (currentStation.isBlank()) {
                     views.setViewVisibility(R.id.tv_station_name, View.GONE)
                 } else {
@@ -80,19 +102,7 @@ class DabNowPlayingWidgetProvider : AppWidgetProvider() {
                 }
             }
 
-            if (currentLogo != null) {
-                views.setImageViewBitmap(R.id.iv_station_logo, currentLogo)
-                views.setInt(R.id.iv_station_logo, "setColorFilter", Color.TRANSPARENT)
-            } else {
-                views.setImageViewResource(R.id.iv_station_logo, R.drawable.ic_dab_on)
-                val tintColor = if (isDabPlaying) {
-                    Color.parseColor("#166534") // Tmavozelená
-                } else {
-                    Color.parseColor("#991B1B") // Tmavočervená
-                }
-                views.setInt(R.id.iv_station_logo, "setColorFilter", tintColor)
-            }
-
+            // Kliknutie na celý widget (otvorí nastavenia povolení alebo spustí DAB-Z)
             val clickIntent = if (!hasPermission) {
                 Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS)
             } else {
@@ -107,7 +117,7 @@ class DabNowPlayingWidgetProvider : AppWidgetProvider() {
                 clickIntent,
                 PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
             )
-            views.setOnClickPendingIntent(R.id.widget_flipper, pendingIntent)
+            views.setOnClickPendingIntent(R.id.widget_root, pendingIntent)
 
             appWidgetManager.updateAppWidget(appWidgetId, views)
         }
