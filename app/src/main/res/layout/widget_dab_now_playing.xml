@@ -1,27 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ViewFlipper xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/widget_flipper"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:autoStart="true"
-    android:background="#3314181F"
-    android:flipInterval="5000"
-    android:inAnimation="@android:anim/fade_in"
-    android:outAnimation="@android:anim/fade_out">
+    android:background="#3314181F">
 
-    <!-- 1. STRANA: Buď veľké logo stanice bez okrajov, alebo menšia stavová ikona rádia -->
+    <!-- REŽIM A: NEOTÁČA SA (Keď rádio nehrá alebo chýba povolenie) -->
     <FrameLayout
+        android:id="@+id/static_container"
         android:layout_width="match_parent"
-        android:layout_height="match_parent">
-
-        <!-- Reálne logo stanice (vyplní celú kocku od kraja ku kraju bez deformácie) -->
-        <ImageView
-            android:id="@+id/iv_station_logo"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:contentDescription="DAB Station Logo"
-            android:scaleType="centerCrop"
-            android:visibility="gone" />
+        android:layout_height="match_parent"
+        android:visibility="visible">
 
         <!-- Stavová ikona rádia (zelená/červená - menšia a ďalej od krajov) -->
         <ImageView
@@ -31,51 +20,115 @@
             android:contentDescription="DAB Status Icon"
             android:padding="32dp"
             android:scaleType="fitCenter"
-            android:src="@drawable/ic_dab_on"
-            android:visibility="visible" />
+            android:src="@drawable/ic_dab_on" />
+
+        <!-- Text pre prípad, že chýba povolenie -->
+        <LinearLayout
+            android:id="@+id/layout_permission_warning"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:padding="10dp"
+            android:visibility="gone">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:text="Povoliť prístup"
+                android:textColor="#FFFFFF"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:gravity="center"
+                android:text="Klikni pre nastavenie"
+                android:textColor="#D0D0D0"
+                android:textSize="14sp" />
+        </LinearLayout>
     </FrameLayout>
 
-    <!-- 2. STRANA: Názov stanice a aktuálna skladba / relácia -->
-    <LinearLayout
-        android:id="@+id/layout_text_page"
+    <!-- REŽIM B: OTÁČA SA (Keď stanica hrá a máme údaje) -->
+    <ViewFlipper
+        android:id="@+id/widget_flipper"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:gravity="center"
-        android:orientation="vertical"
-        android:padding="10dp">
+        android:autoStart="true"
+        android:flipInterval="5000"
+        android:inAnimation="@android:anim/fade_in"
+        android:outAnimation="@android:anim/fade_out"
+        android:visibility="gone">
 
-        <TextView
-            android:id="@+id/tv_station_name"
+        <!-- 1. STRANA: Veľké logo stanice bez okrajov (alebo zelená ikona, ak logo chýba) -->
+        <FrameLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:ellipsize="end"
-            android:gravity="center"
-            android:maxLines="2"
-            android:shadowColor="#CC000000"
-            android:shadowDx="1"
-            android:shadowDy="1"
-            android:shadowRadius="3"
-            android:text="DAB-Z"
-            android:textColor="#FFFFFF"
-            android:textSize="18sp"
-            android:textStyle="bold" />
+            android:layout_height="match_parent">
 
-        <TextView
-            android:id="@+id/tv_song_title"
+            <ImageView
+                android:id="@+id/iv_station_logo"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:contentDescription="DAB Station Logo"
+                android:scaleType="centerCrop" />
+
+            <ImageView
+                android:id="@+id/iv_flipper_fallback_icon"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:contentDescription="DAB Playing Icon"
+                android:padding="32dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_dab_on"
+                android:visibility="gone" />
+        </FrameLayout>
+
+        <!-- 2. STRANA: Názov stanice a aktuálna skladba / relácia -->
+        <LinearLayout
+            android:id="@+id/layout_text_page"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
-            android:ellipsize="end"
+            android:layout_height="match_parent"
             android:gravity="center"
-            android:maxLines="3"
-            android:shadowColor="#CC000000"
-            android:shadowDx="1"
-            android:shadowDy="1"
-            android:shadowRadius="3"
-            android:text=""
-            android:textColor="#D0D0D0"
-            android:textSize="14sp" />
+            android:orientation="vertical"
+            android:padding="10dp">
 
-    </LinearLayout>
+            <TextView
+                android:id="@+id/tv_station_name"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:gravity="center"
+                android:maxLines="2"
+                android:shadowColor="#CC000000"
+                android:shadowDx="1"
+                android:shadowDy="1"
+                android:shadowRadius="3"
+                android:text="DAB-Z"
+                android:textColor="#FFFFFF"
+                android:textSize="18sp"
+                android:textStyle="bold" />
 
-</ViewFlipper>
+            <TextView
+                android:id="@+id/tv_song_title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:ellipsize="end"
+                android:gravity="center"
+                android:maxLines="3"
+                android:shadowColor="#CC000000"
+                android:shadowDx="1"
+                android:shadowDy="1"
+                android:shadowRadius="3"
+                android:text=""
+                android:textColor="#D0D0D0"
+                android:textSize="14sp" />
+
+        </LinearLayout>
+
+    </ViewFlipper>
+
+</FrameLayout>
