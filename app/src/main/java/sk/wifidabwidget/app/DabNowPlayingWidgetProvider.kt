@@ -86,19 +86,33 @@ class DabNowPlayingWidgetProvider : AppWidgetProvider() {
                     views.setInt(R.id.iv_flipper_fallback_icon, "setColorFilter", Color.parseColor("#166534"))
                 }
 
+                // Formátovanie textov (nahradenie pomlčiek a podčiarkovníkov pre pekné zalamovanie slov)
+                val formattedStation = currentStation
+                    .replace("_", " ")
+                    .replace("-", " ")
+                    .replace(Regex("\\s+"), " ")
+                    .trim()
+
+                val formattedTitle = currentTitle
+                    .replace("_", " ")
+                    .replace(" - ", "\n")
+                    .replace("-", " ")
+                    .replace(Regex("[ \\t]+"), " ")
+                    .trim()
+
                 // Nastavenie 2. strany (názov stanice a relácie/skladby)
-                if (currentStation.isBlank()) {
+                if (formattedStation.isBlank()) {
                     views.setViewVisibility(R.id.tv_station_name, View.GONE)
                 } else {
                     views.setViewVisibility(R.id.tv_station_name, View.VISIBLE)
-                    views.setTextViewText(R.id.tv_station_name, currentStation)
+                    views.setTextViewText(R.id.tv_station_name, formattedStation)
                 }
 
-                if (currentTitle.isBlank()) {
+                if (formattedTitle.isBlank()) {
                     views.setViewVisibility(R.id.tv_song_title, View.GONE)
                 } else {
                     views.setViewVisibility(R.id.tv_song_title, View.VISIBLE)
-                    views.setTextViewText(R.id.tv_song_title, currentTitle)
+                    views.setTextViewText(R.id.tv_song_title, formattedTitle)
                 }
             }
 
