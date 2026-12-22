@@ -63,7 +63,7 @@
         android:outAnimation="@android:anim/fade_out"
         android:visibility="gone">
 
-        <!-- 1. STRANA: Logo stanice na 100 % celej plochy štvorca bez okrajov -->
+        <!-- 1. STRANA: Logo stanice / plnková ikona s jemným okrajom bez orezania -->
         <FrameLayout
             android:layout_width="match_parent"
             android:layout_height="match_parent">
@@ -73,7 +73,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:contentDescription="DAB Station Logo"
-                android:scaleType="fitXY" />
+                android:padding="6dp"
+                android:scaleType="fitCenter" />
 
             <ImageView
                 android:id="@+id/iv_flipper_fallback_icon"
@@ -131,3 +132,7 @@
                 android:textSize="11sp" />
 
         </LinearLayout>
+
+    </ViewFlipper>
+
+</FrameLayout>
